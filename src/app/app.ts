@@ -1,12 +1,21 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { SharedTitleService } from 'shared-library';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, FormsModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('mitocommerce-remote1');
+  protected readonly titleModel = signal('mitocommerce-remote1');
+  sharedTitleService = inject(SharedTitleService)
+
+  updateTitle() {
+    this.sharedTitleService.setTitle(this.titleModel());
+  }
+
+
 }
